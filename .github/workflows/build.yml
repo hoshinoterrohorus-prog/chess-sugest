@@ -3,7 +3,7 @@ name: Build Chess APK
 on:
   push:
     branches: [ main, master ]
-  workflow_dispatch:   # biar bisa klik Run workflow manual
+  workflow_dispatch:
 
 jobs:
   build:
@@ -24,12 +24,15 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
+          cache: 'gradle'
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v3
+        uses: gradle/actions/setup-gradle@v4
 
       - name: Make gradlew executable & build
         working-directory: project
@@ -43,3 +46,4 @@ jobs:
           name: ChessHint-APK
           path: project/app/build/outputs/apk/debug/*.apk
           retention-days: 30
+          if-no-files-found: warn
